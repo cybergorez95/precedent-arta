@@ -291,6 +291,11 @@ svg { display: block; }
 .pitem__inner li:first-child { padding-top: 0; }
 .pitem__inner li:first-child::before { top: .75em; }
 .pitem__inner li:last-child { border-bottom: 0; }
+.pitem__inner li.sub { padding: 22px 0 8px; border-bottom: 0; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--brass); }
+.pitem__inner li.sub:first-child { padding-top: 0; }
+.pitem__inner li.sub::before { display: none; }
+.pitem__inner > p.pitem__note { grid-column: 3; font-size: 13.5px; color: var(--ink-mute); margin-top: 6px; }
+.hero__title--long { font-size: clamp(2.2rem, 4.4vw, 4.6rem); line-height: 1.04; }
 .pitem__inner li::before { content: ""; position: absolute; left: 0; top: calc(9px + .75em); width: 8px; height: 1px; background: var(--ink); }
 
 /* ───────── подход ───────── */
@@ -348,17 +353,6 @@ svg { display: block; }
 .person h3 { font: 400 1.6rem/1.2 var(--serif); }
 .person p { font-size: 15px; color: var(--ink-soft); margin-top: 4px; }
 .person .person__area { color: var(--ink-mute); font-size: 13px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
-
-/* ───────── публикации ───────── */
-
-.posts { border-top: 1px solid var(--ink); }
-.posts li {
-  display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr) auto; gap: 16px 32px; align-items: baseline;
-  padding: clamp(24px, 2.8vw, 38px) 0; border-bottom: 1px solid var(--line);
-}
-.posts__cat, .posts__st { font-size: 13px; color: var(--ink-mute); }
-.posts__st { letter-spacing: .04em; }
-.posts h3 { font: 400 clamp(1.3rem, 2vw, 1.8rem)/1.2 var(--serif); max-width: 28em; }
 
 /* ───────── контакты и подвал ───────── */
 
@@ -509,7 +503,8 @@ svg { display: block; }
   .pitem__x { grid-row: 1; grid-column: 3; }
   .pitem__head:hover .pitem__t { transform: none; }
   .pitem__inner { grid-template-columns: 2.4rem minmax(0, 1fr); gap: 20px 12px; }
-  .pitem__inner > p, .pitem__inner > ul { grid-column: 2; }
+  .pitem__inner > p, .pitem__inner > ul, .pitem__inner > p.pitem__note { grid-column: 2; }
+  .hero__title--long { font-size: clamp(1.9rem, 8vw, 3.4rem); }
 
   .approach__top { grid-template-columns: 1fr; }
   .statement { grid-column: 1; }
@@ -517,9 +512,7 @@ svg { display: block; }
   .steps li:nth-child(n+3) { border-top: 1px solid var(--line); }
   .steps li:nth-child(n+3)::before { display: none; }
   .people { grid-template-columns: 1fr 1fr; }
-  .posts li { grid-template-columns: 1fr auto; }
-  .posts h3 { grid-column: 1 / -1; grid-row: 2; }
-  .contact__grid { grid-template-columns: 1fr; }
+    .contact__grid { grid-template-columns: 1fr; }
   .footer__in { grid-template-columns: 1fr; }
   .aiband__in { grid-template-columns: 1fr; }
   .aiband__mark { text-align: left; order: -1; font-size: clamp(6rem, 30vw, 10rem); }
